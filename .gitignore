@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.env
+
+bin/
+obj/
+*.user
+*.swp
+appsettings.Development.json

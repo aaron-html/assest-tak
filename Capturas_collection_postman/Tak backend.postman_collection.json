@@ -1,0 +1,359 @@
+{
+	"info": {
+		"_postman_id": "1adde5fc-add0-4f45-addf-4f36fc8a9439",
+		"name": "Tak backend",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "38265165"
+	},
+	"item": [
+		{
+			"name": "Crear usuario",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"UserName\": \"aaron.quinteros\",\r\n    \"FirstName\": \"Aaron Adolfo\",\r\n    \"LastName\": \"Quinteros Godoy\",\r\n    \"Email\": \"prueba@prueba.com\",\r\n    \"Password\": \"Temporal,123\",\r\n    \"Password2\": \"Temporal,123\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:5183/api/auth/register",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5183",
+					"path": [
+						"api",
+						"auth",
+						"register"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Login usuario",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"Email\": \"prueba@prueba.com\",\r\n    \"Password\": \"Temporal,123\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:5183/api/auth/login",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5183",
+					"path": [
+						"api",
+						"auth",
+						"login"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Crear cliente",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJBYXJvbiBRdWludGVyb3MiLCJlbWFpbCI6InBydWViYUBwcnVlYmEuY29tIiwiaWQiOiI4IiwiZXhwIjoxNzY0NjUwODA2LCJpc3MiOiJBcGlUYWsiLCJhdWQiOiJBcGlVc3VhcmlvcyJ9.ismB4EuFWsqktwZTvCykpxvHIU9nwkPbFZ2Qiu2wsgY",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"FullName\": \"Distribuidora 123 S.A.\",\r\n    \"Adress\": \"1ra calle\",\r\n    \"Country\": \"Guatemala\",\r\n    \"Dpi\": \"1234567890123\",\r\n    \"Email\": \"123@prueba.com\",\r\n    \"Phone\": \"50212345678\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:5183/api/clients/",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5183",
+					"path": [
+						"api",
+						"clients",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Editar cliente",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJBYXJvbiBRdWludGVyb3MiLCJlbWFpbCI6InBydWViYUBwcnVlYmEuY29tIiwiaWQiOiI4IiwiZXhwIjoxNzY0NjUwODA2LCJpc3MiOiJBcGlUYWsiLCJhdWQiOiJBcGlVc3VhcmlvcyJ9.ismB4EuFWsqktwZTvCykpxvHIU9nwkPbFZ2Qiu2wsgY",
+							"type": "string"
+						}
+					]
+				},
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"FullName\": \"Distribuidora S.A.\",\r\n    \"Adress\": \"1ra calle\",\r\n    \"Country\": \"Guatemala\",\r\n    \"Dpi\": \"1234567890123\",\r\n    \"Email\": \"123@prueba.com\",\r\n    \"Phone\": \"50212345679\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:5183/api/clients/2",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5183",
+					"path": [
+						"api",
+						"clients",
+						"2"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Eliminar cliente",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJBYXJvbiBRdWludGVyb3MiLCJlbWFpbCI6InBydWViYUBwcnVlYmEuY29tIiwiaWQiOiI4IiwiZXhwIjoxNzY0NjUwODA2LCJpc3MiOiJBcGlUYWsiLCJhdWQiOiJBcGlVc3VhcmlvcyJ9.ismB4EuFWsqktwZTvCykpxvHIU9nwkPbFZ2Qiu2wsgY",
+							"type": "string"
+						}
+					]
+				},
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:5183/api/clients/2",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5183",
+					"path": [
+						"api",
+						"clients",
+						"2"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Crear contacto",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJBYXJvbiBRdWludGVyb3MiLCJlbWFpbCI6InBydWViYUBwcnVlYmEuY29tIiwiaWQiOiI4IiwiZXhwIjoxNzY0NjUxNDA3LCJpc3MiOiJBcGlUYWsiLCJhdWQiOiJBcGlVc3VhcmlvcyJ9.YPO028IjyQBIsMvYBWV48Kw2itC2cxD7VHa0ewJmR0g",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"ClientId\": 3,\r\n    \"FirstName\": \"Pedro Eduardo\",\r\n    \"LastName\": \"Gonzalez Perez\",\r\n    \"Country\": \"Guatemala\",\r\n    \"Dpi\": \"1234567890123\",\r\n    \"Email\": \"123@prueba.com\",\r\n    \"Phone\": \"50212345678\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:5183/api/contacts/",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5183",
+					"path": [
+						"api",
+						"contacts",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Obtener clientes",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJBYXJvbiBRdWludGVyb3MiLCJlbWFpbCI6InBydWViYUBwcnVlYmEuY29tIiwiaWQiOiI4IiwiZXhwIjoxNzY0NjUxNDA3LCJpc3MiOiJBcGlUYWsiLCJhdWQiOiJBcGlVc3VhcmlvcyJ9.YPO028IjyQBIsMvYBWV48Kw2itC2cxD7VHa0ewJmR0g",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:5183/api/clients/",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5183",
+					"path": [
+						"api",
+						"clients",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Obtener contactos",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJBYXJvbiBRdWludGVyb3MiLCJlbWFpbCI6InBydWViYUBwcnVlYmEuY29tIiwiaWQiOiI4IiwiZXhwIjoxNzY0NjUxNDA3LCJpc3MiOiJBcGlUYWsiLCJhdWQiOiJBcGlVc3VhcmlvcyJ9.YPO028IjyQBIsMvYBWV48Kw2itC2cxD7VHa0ewJmR0g",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:5183/api/contacts?clientId=3",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5183",
+					"path": [
+						"api",
+						"contacts"
+					],
+					"query": [
+						{
+							"key": "clientId",
+							"value": "3"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Editar contacto",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJBYXJvbiBRdWludGVyb3MiLCJlbWFpbCI6InBydWViYUBwcnVlYmEuY29tIiwiaWQiOiI4IiwiZXhwIjoxNzY0NjUxNDA3LCJpc3MiOiJBcGlUYWsiLCJhdWQiOiJBcGlVc3VhcmlvcyJ9.YPO028IjyQBIsMvYBWV48Kw2itC2cxD7VHa0ewJmR0g",
+							"type": "string"
+						}
+					]
+				},
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"FirstName\": \"Pedro Estuardo\",\r\n    \"LastName\": \"Gonzalez Perez\",\r\n    \"Country\": \"Guatemala\",\r\n    \"Dpi\": \"1234567890123\",\r\n    \"Email\": \"123@prueba.com\",\r\n    \"Phone\": \"50212345678\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:5183/api/contacts/2",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5183",
+					"path": [
+						"api",
+						"contacts",
+						"2"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Eliminar contacto",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJBYXJvbiBRdWludGVyb3MiLCJlbWFpbCI6InBydWViYUBwcnVlYmEuY29tIiwiaWQiOiI4IiwiZXhwIjoxNzY0NjUxNDA3LCJpc3MiOiJBcGlUYWsiLCJhdWQiOiJBcGlVc3VhcmlvcyJ9.YPO028IjyQBIsMvYBWV48Kw2itC2cxD7VHa0ewJmR0g",
+							"type": "string"
+						}
+					]
+				},
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:5183/api/contacts/1",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5183",
+					"path": [
+						"api",
+						"contacts",
+						"1"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
