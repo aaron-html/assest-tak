@@ -105,5 +105,23 @@ namespace BackendAssest.Services {
 
             return new JwtSecurityTokenHandler().WriteToken(token);
         }
+        
+        public async Task<UserDto?> RenewAsync(int userId)
+        {
+            var user = await _context.Users.FirstOrDefaultAsync(u => u.UserId == userId);
+
+            if (user == null)
+                throw new Exception("Usuario no encontrado");
+
+            var token = GenerateToken(user);
+
+            return new UserDto
+            {
+                UserId = user.UserId,
+                UserName = user.UserName,
+                Email = user.Email,
+                Token = token
+            };
+        }
     }
 }

@@ -1,5 +1,6 @@
 using BackendAssest.Dtos;
 using BackendAssest.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace BackendAssest.Controllers
@@ -33,6 +34,30 @@ namespace BackendAssest.Controllers
                 var result = await _auth.LoginAsync(dto);
                 return Ok(new { ok = true, data = result });
             } catch(Exception e) {
+                return Unauthorized(new { ok = false, msg = e.Message });
+            }
+        }
+
+        [HttpGet("renew")]
+        [Authorize]
+        public async Task<IActionResult> Renew()
+        {
+            try
+            {
+                var idClaim = User.FindFirst("id");
+                if (idClaim == null)
+                {
+                    return Unauthorized(new { ok = false, msg = "Token inválido" });
+                }
+
+                var userId = int.Parse(idClaim.Value);
+
+                var result = await _auth.RenewAsync(userId);
+
+                return Ok(new { ok = true, data = result });
+            }
+            catch (Exception e)
+            {
                 return Unauthorized(new { ok = false, msg = e.Message });
             }
         }

@@ -32,9 +32,9 @@ export const useForm = ( initialForm = {}, formValidations = {}) => {
         });
     }
 
-    const onResetForm = () => {
-        setFormState( initialForm );
-    }
+    const onResetForm = (newFormState = initialForm) => {
+        setFormState(newFormState);
+    };
 
     const createValidators = () => {
         

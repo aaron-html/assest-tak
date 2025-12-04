@@ -1,6 +1,6 @@
 import { useDispatch, useSelector } from 'react-redux';
 import { takApi } from '../api';
-import { clearErrorMessage, onChecking, onLogin, onLogout, onLogoutCalendar } from '../store';
+import { clearErrorMessage, onChecking, onLogin, onLogout } from '../store';
 
 export const useAuthStore = () => {
     const { status, user, errorMessage } = useSelector( state => state.auth );
@@ -12,7 +12,7 @@ export const useAuthStore = () => {
             const { data } = await takApi.post( '/auth/login', { Email: email, Password: password } );
             localStorage.setItem( 'token', data.data.token );
             localStorage.setItem( 'token-init-date', new Date().getTime() );
-            dispatch( onLogin({ name: data.UserName, uid: data.UserId }) );
+            dispatch( onLogin({ name: data.data.userName, uid: data.data.userId }) );
         } catch (error) {
             dispatch( onLogout( 'Credenciales incorrectas' ) );
             setTimeout(() => {
@@ -27,7 +27,7 @@ export const useAuthStore = () => {
             const { data } = await takApi.post( '/auth/register', { UserName: `${name} ${last_name}`, FirstName: name, LastName: last_name, Email: email, Password: password, Password2: password } );
             localStorage.setItem( 'token', data.token );
             localStorage.setItem( 'token-init-date', new Date().getTime() );
-            dispatch( onLogin({ name: data.UserName, uid: data.UserId }) );
+            dispatch( onLogin({ name: data.data.userName, uid: data.data.userId }) );
         } catch (error) {
             dispatch( onLogout( error.response.data?.msg ) );
             setTimeout(() => {
@@ -42,9 +42,9 @@ export const useAuthStore = () => {
 
         try {
             const { data } = await takApi.get( '/auth/renew' );
-            localStorage.setItem( 'token', data.token );
+            localStorage.setItem( 'token', data.data.token );
             localStorage.setItem( 'token-init-date', new Date().getTime() );
-            dispatch( onLogin({ name: data.name, uid: data.uid }) );
+            dispatch( onLogin({ name: data.data.userName, uid: data.data.userId }) );
         } catch (error) {
             localStorage.clear();
             dispatch( onLogout() );
@@ -53,7 +53,6 @@ export const useAuthStore = () => {
 
     const startLogout = () => {
         localStorage.clear();
-        dispatch( onLogoutCalendar() );
         dispatch( onLogout() );
     }
 

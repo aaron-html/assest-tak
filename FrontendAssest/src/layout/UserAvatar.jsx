@@ -5,12 +5,30 @@ import AccountCircleIcon from '@mui/icons-material/AccountCircle';
 import { useAuthStore } from '../hooks';
 import { useState } from 'react';
 
+const stringToColor = (string) => {
+  let hash = 0;
+  let i;
+
+  for (i = 0; i < string.length; i += 1) {
+    hash = string.charCodeAt(i) + ((hash << 5) - hash);
+  }
+
+  let color = "#";
+
+  for (i = 0; i < 3; i += 1) {
+    const value = (hash >> (i * 8)) & 0xff;
+    color += `00${value.toString(16)}`.slice(-2);
+  }
+
+  return color;
+};
+
 const stringAvatar = (name) => {
   return {
     sx: {
-      bgcolor: 'gray',
+      bgcolor: stringToColor(name),
     },
-    children: 'U',
+    children: `${name.split(" ")[0][0]}${name.split(" ")[1][0]}`,
   };
 };
 
@@ -29,27 +47,23 @@ export const UserAvatar = () => {
   };
 
   const handleProfile = () => {
-    // Acción para el perfil
     console.log('Ir al perfil');
     handleClose();
   };
 
   const handleLogout = () => {
-
     handleClose();
   };
 
   return (
     <>
       <div>
-        {/* Tooltip for better user experience */}
         <Tooltip title="Cuenta" sx={{ marginRight: 2 }} >
           <IconButton onClick={handleClick} size="small" >
             <Avatar {...stringAvatar(user.name)} />
           </IconButton>
         </Tooltip>
 
-        {/* Menu options */}
         <Menu
           anchorEl={anchorEl}
           open={open}
@@ -58,7 +72,6 @@ export const UserAvatar = () => {
           transformOrigin={{ horizontal: "right", vertical: "top" }}
           anchorOrigin={{ horizontal: "right", vertical: "bottom" }}
         >
-          {/* Menu Items */}
           <MenuItem onClick={handleProfile}>
             <AccountCircleIcon /> &nbsp;Perfil
           </MenuItem>
